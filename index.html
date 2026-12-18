@@ -214,7 +214,7 @@ body.menu nav{clip-path:circle(150% at calc(100% - 44px) 40px)}nav ul{flex-direc
   <div class="ex-head"><h2 class="rv">Nos 5 domaines d'expertise</h2><p class="rv" style="--d:1">Sélectionnez un domaine pour voir ce que nous faisons concrètement sur le terrain.</p></div>
   <div class="ex">
    <div class="hub rv" id="hub" role="tablist" aria-label="Domaines d'expertise">
-    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="orb" cx="50" cy="50" r="36"/><g id="spokes"></g></svg>
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="orb" cx="50" cy="50" r="36"/><g class="sat"><circle cx="50" cy="14" r="1.3" fill="#2E95D3"/><circle cx="86" cy="50" r="1.3" fill="#F2C318"/><circle cx="50" cy="86" r="1.3" fill="#C2213A"/><circle cx="14" cy="50" r="1.3" fill="#2E9B4F"/></g><g id="spokes"></g></svg>
     <div class="core"><img src="img/logo.webp" alt="" width="180" height="220"></div>
    </div>
    <article class="panel rv" style="--d:1" id="panel" role="tabpanel" aria-live="polite">
@@ -408,11 +408,56 @@ footer a{color:#fff;text-decoration:none;font-weight:600}footer a:hover{text-dec
   </div>
  </div>
  <footer>
-  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="stripe flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap"><p>© <span id="yr">2026</span> Congo Group SARL. Conseil, ingénierie et services pour un développement durable en RDC.</p><a href="#accueil">Retour en haut</a></div>
  </footer>
 </section>
 <button id="toTop" aria-label="Retour en haut"><svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<style>
+/* Mouvement d'ambiance continu : chaque section reste vivante, aux couleurs de la marque. Coupé si l'utilisateur demande moins d'animations. */
+#a-propos{--a1:var(--blue);--a2:var(--sun);--p1:2% 12%;--p2:98% 88%}
+#expertises{--a1:var(--green);--a2:var(--blue);--p1:92% 8%;--p2:6% 92%}
+#methode{--a1:var(--red);--a2:var(--sun);--p1:88% 18%;--p2:4% 84%}
+#references{--a1:var(--blue);--a2:var(--green);--p1:8% 20%;--p2:94% 90%}
+#terrain{--a1:var(--green);--a2:var(--sun);--p1:94% 14%;--p2:6% 88%}
+#agrements{--a1:var(--blue);--a2:var(--red);--p1:4% 10%;--p2:96% 92%}
+#partenaires{--a1:var(--sun);--a2:var(--green);--p1:90% 12%;--p2:8% 90%}
+#contact{--a1:var(--blue);--a2:var(--red);--p1:6% 14%;--p2:96% 86%}
+.flow{background:repeating-linear-gradient(90deg,var(--blue) 0 120px,var(--sun) 120px 240px,var(--red) 240px 360px,var(--green) 360px 480px)}.flow i{display:none}
+@media (prefers-reduced-motion:no-preference){
+body>section.pg{isolation:isolate;overflow:clip}
+body>section.pg::before{content:"";position:absolute;z-index:-1;inset:-12%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--a1) 28%,transparent),transparent) var(--p1)/48vmax 48vmax no-repeat,radial-gradient(closest-side,color-mix(in srgb,var(--a2) 24%,transparent),transparent) var(--p2)/40vmax 40vmax no-repeat;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(5%,-4%,0) rotate(7deg)}100%{transform:translate3d(-4%,5%,0) rotate(-5deg)}}
+.pillars i,.way i,.th i,.off i,.ct-logo,.engage i{animation:bob 4.6s ease-in-out infinite alternate}
+.pillars>div:nth-child(2) i,.way:nth-child(2) i,.th:nth-child(2) i,.off:nth-child(2) i{animation-delay:-1.6s}
+.pillars>div:nth-child(3) i,.way:nth-child(3) i,.th:nth-child(3) i,.off:nth-child(3) i{animation-delay:-3.1s}
+.way:nth-child(4) i,.th:nth-child(4) i,.off:nth-child(4) i{animation-delay:-2.3s}
+@keyframes bob{from{translate:0 -5px}to{translate:0 5px}}
+.pillars i,.th i,.off i{position:relative;z-index:0}
+.pillars i::after,.th i::after,.off i::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:inherit;animation:ripple 3.2s ease-out infinite}
+.pillars>div:nth-child(2) i::after,.th:nth-child(2) i::after,.off:nth-child(2) i::after{animation-delay:-.8s}
+.pillars>div:nth-child(3) i::after,.th:nth-child(3) i::after,.off:nth-child(3) i::after{animation-delay:-1.6s}
+.th:nth-child(4) i::after,.off:nth-child(4) i::after{animation-delay:-2.4s}
+@keyframes ripple{from{transform:scale(1);opacity:.45}to{transform:scale(1.9);opacity:0}}
+.figs,.cred{position:relative}
+.figs::after,.cred::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgb(255 255 255/.5) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:shine 7s ease-in-out infinite;animation-delay:calc(var(--d,0) * 1.2s)}
+@keyframes shine{0%{background-position:160% 0}38%,100%{background-position:-60% 0}}
+.p-pic img,.cr-pic>img{animation:kb2 16s ease-in-out infinite alternate}
+@keyframes kb2{from{scale:1}to{scale:1.09}}
+.seal b{animation:beat 2.8s ease-in-out infinite}
+@keyframes beat{0%,100%{scale:1}12%{scale:1.22}24%{scale:1}}
+.sat{transform-origin:50% 50%;animation:spin 16s linear infinite reverse}
+.engage::after,footer .flow{animation:flow 9s linear infinite}
+.engage::after{background:repeating-linear-gradient(90deg,var(--blue) 0 120px,var(--sun) 120px 240px,var(--red) 240px 360px,var(--green) 360px 480px)}
+@keyframes flow{to{background-position:480px 0}}
+.tl.in .ev::after{content:"";position:absolute;left:0;top:-50px;width:22px;height:22px;border-radius:50%;border:2px solid var(--c);animation:ping 2.6s ease-out infinite;animation-delay:calc(1.6s + var(--i) * .45s)}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@media(min-width:981px){.tl.in::after{content:"";position:absolute;top:9px;height:15px;width:140px;border-radius:9px;background:radial-gradient(closest-side,#fff,rgb(255 255 255/0));animation:spark 5s 2.2s linear infinite;opacity:0}}
+@keyframes spark{0%{left:-40px;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(100% - 100px);opacity:0}}
+@media(max-width:980px){.tl.in .ev::after{left:-44px;top:2px}}
+}
+</style>
 
 <script>
 {
@@ -523,9 +568,9 @@ const row=(arr,rev)=>`<div class="mq-row${rev?' rev':''}">${arr.map(([f,n])=>`<d
 document.getElementById('mq').innerHTML=row(P.slice(0,6))+row(P.slice(6),1);
 
 /* ---------- Apparitions et compteurs ---------- */
-const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.15});
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.15});
 document.querySelectorAll('.rv,.tl').forEach(el=>rvObs.observe(el));
-const cntObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cntObs.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;const from=n>1000?n-20:0,t0=performance.now(),dur=1400;
+const cntObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;const from=n>1000?n-20:0,t0=performance.now(),dur=1400;
  const step=t=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(from+(n-from)*(1-Math.pow(1-p,3)));el.textContent=v+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(el=>cntObs.observe(el));
 
