@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Congo Group SARL</title>
+<meta name="claude:search" content="Site vitrine de Congo Group SARL, bureau d'études et de services congolais en conseil, ingénierie environnementale et sociale, formation, logistique et ressources humaines. Il s'ouvre sur un slider plein écran animé, puis chaque section tient sur un écran : explorateur interactif des cinq domaines, références, agréments, partenaires et bureaux. Page bleu marine avec une bande quatre couleurs bleu, jaune, rouge, vert et des photos de terrain.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Congo Group SARL : conseil, ingénierie et services pour un développement durable en RDC. Bureau d'études agréé par le Ministère de l'Environnement. Kisangani, Kinshasa, Kolwezi, Bruxelles.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Charte de la présentation : marine dominant, bande bleu / jaune / rouge / vert en signature. Sur ordinateur, chaque section = un écran entier, défilement section par section. */
+:root{color-scheme:light dark;--navy:#0F315F;--blue:#2E95D3;--green:#2E9B4F;--red:#C2213A;--sun:#F2C318;--bg:light-dark(#fff,#0a1a31);--soft:light-dark(#EAF4FB,#0f2443);--card:light-dark(#fff,#132a4c);--ink:light-dark(#0F315F,#eaf1f9);--text:light-dark(#283a55,#c4d1e2);--muted:light-dark(#5a6b84,#97a9c1);--line:light-dark(#d5e1ee,#24426d);--ease:cubic-bezier(.2,.8,.2,1);--wrap:min(1240px,100% - 48px);--top:clamp(78px,11vh,104px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;color:var(--ink);line-height:1.08;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,min(4.2vw,6.4vh),52px);font-weight:900}
+h3{font-size:clamp(17px,2.4vh,21px);font-weight:800;line-height:1.2}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:var(--wrap);margin-inline:auto}
+.pg{position:relative;padding:72px 0}
+.lead{font-size:clamp(17px,2.3vh,20px);max-width:62ch;margin-top:clamp(10px,2vh,18px)}
+.stripe{display:grid;grid-template-columns:repeat(4,1fr);height:8px}.stripe i:nth-child(1){background:var(--blue)}.stripe i:nth-child(2){background:var(--sun)}.stripe i:nth-child(3){background:var(--red)}.stripe i:nth-child(4){background:var(--green)}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px "Red Hat Display",sans-serif;text-decoration:none;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--blue);transform:translateX(-101%);transition:transform .45s var(--ease);z-index:-1}.btn:hover::before{transform:none}.btn:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+@media (min-width:1024px) and (min-height:620px){html{scroll-snap-type:y mandatory;scroll-padding-top:0}body>section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:var(--top) 0 clamp(24px,5vh,56px)}}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}.rv.in{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;inset:0 0 auto;height:4px;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);transform-origin:left;transform:scaleX(0)}
+#prog i:nth-child(1){background:var(--blue)}#prog i:nth-child(2){background:var(--sun)}#prog i:nth-child(3){background:var(--red)}#prog i:nth-child(4){background:var(--green)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding-block:16px;--hc:var(--ink)}
+header.dark{--hc:#fff}
+header.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding-block:8px;--hc:var(--ink)}
+header .wrap{display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgb(15 49 95/.15);transition:width .35s,height .35s}
+header.solid .brand span{width:44px;height:44px}
+.brand img{width:78%;height:auto}
+.brand b{font:900 19px "Red Hat Display",sans-serif;color:var(--hc);line-height:1;transition:color .35s}.brand small{display:block;font:600 13px "Source Sans 3";color:var(--hc);opacity:.7;letter-spacing:.02em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font:700 15px "Red Hat Display",sans-serif;color:var(--hc);position:relative;transition:color .35s}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+header.solid nav a::after{background:var(--blue)}
+nav a:hover::after,nav a.on::after{transform:none}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+header.dark:not(.solid) .btn{background:#fff;color:var(--navy);border-color:#fff}header.dark:not(.solid) .btn:hover{color:#fff;border-color:var(--blue)}
+#burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;place-items:center}
+@media(max-width:1120px){header .btn{display:none}}
+@media(max-width:900px){#burger{display:grid}nav{position:fixed;inset:0;background:var(--navy);display:grid;place-items:center;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .6s var(--ease);z-index:-1}
+body.menu nav{clip-path:circle(150% at calc(100% - 44px) 40px)}nav ul{flex-direction:column;align-items:center;gap:6px}nav a{color:#fff;font-size:26px;padding:12px 20px}body.menu #burger{background:#fff;color:var(--navy)}}
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:45;display:none;flex-direction:column;gap:12px;--dc:var(--navy)}
+.dots.dark{--dc:#fff}
+.dots a{position:relative;display:block;width:12px;height:12px;border-radius:999px;border:2px solid var(--dc);opacity:.55;transition:height .4s var(--ease),background .4s,opacity .3s,border-color .4s}
+.dots a:hover{opacity:1}
+.dots a.on{height:34px;opacity:1;background:var(--c);border-color:var(--c)}
+.dots a span{position:absolute;right:24px;top:50%;transform:translate(8px,-50%);white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--navy);color:#fff;font:700 13px "Red Hat Display";opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.dots a:hover span,.dots a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media (min-width:1024px) and (min-height:620px){.dots{display:flex}}
+</style>
+<div id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header id="top" class="dark">
+ <div class="wrap">
+  <a class="brand" href="#accueil" aria-label="Congo Group, accueil"><span><img src="img/logo.webp" alt="" width="180" height="220"></span><div><b>Congo Group</b><small>SARL</small></div></a>
+  <nav id="nav" aria-label="Navigation principale"><ul>
+   <li><a href="#a-propos">À propos</a></li><li><a href="#expertises">Expertises</a></li><li><a href="#methode">Méthode</a></li><li><a href="#references">Références</a></li><li><a href="#partenaires">Partenaires</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <a class="btn" href="#contact">Travaillons ensemble</a>
+  <button id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<nav class="dots dark" id="dots" aria-label="Sections de la page"></nav>
+
+<style>
+#accueil{position:relative;height:100vh;height:100svh;min-height:600px;padding:0;overflow:hidden;background:var(--navy);color:#fff;display:block}
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.on{visibility:visible;z-index:1}
+.ph{position:absolute;inset:0 0 0 auto;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.ph img{width:100%;height:100%;object-fit:cover;transform-origin:70% 40%}
+.slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(15 49 95/.55),transparent 20%,transparent 66%,rgb(15 49 95/.92))}
+.slide.on .ph img{animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.16)}to{transform:scale(1.02)}}
+.tx{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:var(--top) 0 clamp(120px,19vh,170px)}
+.tx>div{max-width:min(620px,52%)}
+.kick{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;background:rgb(255 255 255/.1);font-weight:600;font-size:15px}
+.kick i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--kc,#fff);font:900 14px "Red Hat Display";font-style:normal}
+.tx h1,.tx h2{color:#fff;font-size:clamp(34px,min(4.5vw,7.4vh),68px);font-weight:900;letter-spacing:-.025em;line-height:1.03;margin-top:clamp(14px,2.6vh,24px)}
+.tx p{font-size:clamp(17px,2.4vh,20px);color:#d6e2f0;margin-top:clamp(12px,2.4vh,22px);max-width:54ch}
+.tx p b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,3.6vh,34px)}
+.cta .btn{background:#fff;color:var(--navy);border-color:#fff}.cta .btn:hover{color:#fff;border-color:var(--blue)}
+.cta .btn.ln{background:transparent;color:#fff;border-color:rgb(255 255 255/.45)}
+@media (prefers-reduced-motion:no-preference){.tx>div>*{opacity:0}.slide.on .tx>div>*{animation:rise .9s var(--ease) both}
+.slide.on .tx>div>*{animation-delay:calc(.25s + var(--i,0) * .12s)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.badge{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:clamp(130px,21vh,190px);z-index:2;display:flex;align-items:center;gap:14px;max-width:340px;padding:14px 18px;border-radius:18px;background:#fff;color:#0F315F;box-shadow:0 18px 40px rgb(0 0 0/.25)}
+.slide.on .badge{animation:rise .9s .9s var(--ease) both}
+.badge i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;font-size:22px;flex:none}.badge b{font:800 16px/1.25 "Red Hat Display"}.badge small{display:block;font-size:14px;color:#5a6b84}
+.wipe{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none}
+.wipe i{transform:scaleY(0)}
+.wipe i:nth-child(1){background:var(--blue)}.wipe i:nth-child(2){background:var(--sun)}.wipe i:nth-child(3){background:var(--red)}.wipe i:nth-child(4){background:var(--green)}
+.hc{position:absolute;left:0;right:0;bottom:clamp(30px,5vh,48px);z-index:6}
+.hc .wrap{display:flex;align-items:flex-end;gap:28px}
+.tabs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tab{background:none;border:0;padding:8px 0 0;color:#fff;text-align:left;cursor:pointer;font:700 14px/1.25 "Red Hat Display";opacity:.6;transition:opacity .3s}
+.tab:hover,.tab.on{opacity:1}
+.tab small{display:block;font:600 12px "Source Sans 3";opacity:.75;margin-bottom:2px}
+.bar{display:block;height:3px;border-radius:3px;background:rgb(255 255 255/.22);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transform:scaleX(0);transform-origin:left}
+.tab.on .bar i{animation:fillbar var(--dur,7s) linear forwards}
+#accueil.paused .tab.on .bar i{animation-play-state:paused}
+#accueil.still .tab.on .bar i{animation:none;transform:none}
+@keyframes fillbar{to{transform:scaleX(1)}}
+.arr{display:flex;gap:10px}
+.arr button{width:50px;height:50px;border-radius:50%;border:2px solid rgb(255 255 255/.4);background:rgb(15 49 95/.4);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.arr button:hover{background:#fff;color:var(--navy);border-color:#fff}
+#accueil>.stripe{position:absolute;inset:auto 0 0;z-index:6}
+@media(max-width:900px){.ph{width:100%;-webkit-mask-image:none;mask-image:none}.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(15 49 95/.55),rgb(15 49 95/.92) 70%)}
+.tx>div{max-width:none}.tx{justify-content:flex-end;padding-bottom:150px}.badge{display:none}.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tab{font-size:0}.tab small{display:none}.arr button{width:44px;height:44px}}
+</style>
+<section id="accueil" aria-roledescription="carrousel" aria-label="Présentation de Congo Group">
+ <div class="slides" id="slides" aria-live="off"></div>
+ <div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="hc"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Choisir une diapositive"></div>
+  <div class="arr">
+   <button id="hPause" aria-label="Mettre en pause le défilement"><svg class="ic" viewBox="0 0 24 24"><path id="hPauseIc" d="M9 5v14M15 5v14"/></svg></button>
+   <button id="hPrev" aria-label="Diapositive précédente"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+   <button id="hNext" aria-label="Diapositive suivante"><svg class="ic" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+ </div></div>
+ <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pillars{display:grid;gap:clamp(14px,2.6vh,24px);margin-top:clamp(20px,4vh,40px)}
+.pillars>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px}
+.pillars i{grid-row:span 2;display:grid;place-items:center;width:clamp(44px,6.4vh,54px);height:clamp(44px,6.4vh,54px);border-radius:50%;color:#fff;font-size:24px}
+.pillars p{font-size:clamp(15px,2.1vh,17px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--line);gap:1px}
+.figs div{background:var(--bg);padding:clamp(20px,4vh,40px) clamp(18px,2.4vw,32px)}
+.figs b{display:block;font:900 clamp(44px,min(5.4vw,9vh),84px)/1 "Red Hat Display";letter-spacing:-.03em}
+.figs div:nth-child(1) b{color:var(--blue)}.figs div:nth-child(2) b{color:var(--green)}.figs div:nth-child(3) b{color:var(--red)}.figs div:nth-child(4) b{color:#d9a900}
+.figs span{display:block;margin-top:10px;color:var(--muted);font-weight:600;font-size:clamp(15px,2vh,17px)}
+@media(max-width:900px){.ab{grid-template-columns:1fr}}
+</style>
+<section id="a-propos" class="pg">
+ <div class="wrap ab">
+  <div>
+   <h2 class="rv">Qui sommes-nous ?</h2>
+   <p class="lead rv" style="--d:1">Un bureau d'études et de services congolais, créé en 2016, qui accompagne les institutions, les projets et les entreprises vers un développement durable. Agréé par le Ministère de l'Environnement, avec un avis technique favorable de l'Agence Congolaise de l'Environnement.</p>
+   <div class="pillars">
+    <div class="rv" style="--d:2"><i style="background:var(--blue)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><h3>Notre mission</h3><p>Des solutions intégrées de conseil, d'ingénierie et de services au service du développement durable et de la performance de nos partenaires.</p></div>
+    <div class="rv" style="--d:3"><i style="background:var(--green)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></i><h3>Nos clients</h3><p>Institutions publiques, organisations internationales, ONG, partenaires techniques et financiers, entreprises privées.</p></div>
+    <div class="rv" style="--d:4"><i style="background:var(--red)"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></i><h3>Notre équipe</h3><p>Des experts de plusieurs disciplines, plus de 15 ans d'expérience cumulée, et un réseau d'experts nationaux et internationaux.</p></div>
+   </div>
+  </div>
+  <div class="figs rv" style="--d:2">
+   <div><b data-n="2016">2016</b><span>Année de création</span></div>
+   <div><b data-n="5">5</b><span>Domaines d'expertise intégrés</span></div>
+   <div><b data-n="4">4</b><span>Bureaux, de Kisangani à Bruxelles</span></div>
+   <div><b data-n="15" data-s="+">15+</b><span>Années d'expérience cumulée</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#expertises{background:var(--soft)}
+.ex-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px}
+.ex-head p{max-width:46ch;color:var(--muted)}
+.ex{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(20px,4vh,44px)}
+.hub{position:relative;aspect-ratio:1;width:min(100%,58vh,520px);justify-self:center}
+.hub svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .orb{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 7;transform-origin:50% 50%;animation:spin 60s linear infinite}
+.ring line{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 6;transition:stroke .4s}.ring line.on{stroke:var(--c);stroke-dasharray:none;stroke-width:2.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px color-mix(in srgb,var(--blue) 14%,transparent),0 20px 40px rgb(15 49 95/.15)}
+.core img{width:60%;height:auto}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:124px;background:none;border:0;padding:4px;cursor:pointer;font:700 14px/1.2 "Red Hat Display",sans-serif;color:var(--ink);text-align:center;border-radius:16px}
+.node .dot{position:relative;display:grid;place-items:center;width:clamp(54px,8vh,68px);height:clamp(54px,8vh,68px);border-radius:50%;background:var(--card);color:var(--c);font-size:26px;box-shadow:0 8px 24px rgb(15 49 95/.12);transition:transform .4s var(--ease),background .4s,color .4s}
+.node:hover .dot{transform:scale(1.08)}.node[aria-selected=true] .dot{background:var(--c);color:#fff;transform:scale(1.12)}
+.node .dot svg.prog{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);font-size:initial}
+.node .dot svg.prog circle{fill:none;stroke:var(--c);stroke-width:3;stroke-dasharray:226;stroke-dashoffset:226}
+.node[aria-selected=true].run .dot svg.prog circle{animation:ring 7s linear forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.node small{display:block;font:600 12px "Source Sans 3";color:var(--muted)}
+.panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgb(15 49 95/.10);height:min(62vh,560px)}
+.p-pic{position:relative;overflow:hidden;background:var(--c)}
+.p-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-pic .tag{position:absolute;left:16px;top:16px;padding:6px 14px;border-radius:999px;background:var(--c);color:#fff;font:800 14px "Red Hat Display"}
+.p-pic .tag.dark{color:#0F315F}
+.p-body{padding:clamp(18px,3vh,32px) clamp(20px,2.4vw,32px);display:flex;flex-direction:column;justify-content:center}
+.p-body h3{font-size:clamp(19px,2.8vh,25px);font-weight:900}
+.p-body ul{list-style:none;margin:clamp(10px,2vh,18px) 0 0;padding:0;display:grid;gap:clamp(6px,1.2vh,10px)}
+.p-body li{display:flex;gap:10px;font-size:clamp(14px,1.9vh,16px);line-height:1.35}.p-body li .ic{margin-top:2px;color:var(--c);font-size:18px;stroke-width:2.6}
+.bref{margin-top:clamp(10px,2vh,18px);padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 11%,transparent);font-size:clamp(14px,1.9vh,15px);line-height:1.4}.bref b{color:var(--ink)}
+@media(max-width:1023px),(max-height:619px){.ex{grid-template-columns:1fr}.hub{width:min(100%,440px)}.panel{height:auto;grid-template-columns:1fr}.p-pic{aspect-ratio:16/9}}
+@media(max-width:560px){.hub{aspect-ratio:auto;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;width:100%}.hub svg.ring,.core{display:none}
+.node{position:static;transform:none;flex:none;width:112px;scroll-snap-align:start}}
+</style>
+<section id="expertises" class="pg">
+ <div class="wrap">
+  <div class="ex-head"><h2 class="rv">Nos 5 domaines d'expertise</h2><p class="rv" style="--d:1">Sélectionnez un domaine pour voir ce que nous faisons concrètement sur le terrain.</p></div>
+  <div class="ex">
+   <div class="hub rv" id="hub" role="tablist" aria-label="Domaines d'expertise">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="orb" cx="50" cy="50" r="36"/><g id="spokes"></g></svg>
+    <div class="core"><img src="img/logo.webp" alt="" width="180" height="220"></div>
+   </div>
+   <article class="panel rv" style="--d:1" id="panel" role="tabpanel" aria-live="polite">
+    <div class="p-pic"><img id="p-img" src="img/domaine1.webp" alt="" width="1100" height="975"><span class="tag" id="p-tag">Domaine 1</span></div>
+    <div class="p-body"><h3 id="p-title">Conseil, études et ingénierie du développement durable</h3><ul id="p-list"></ul><p class="bref" id="p-bref"></p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,6vh,64px)}
+.way{padding-top:clamp(18px,3vh,28px);border-top:4px solid var(--c)}
+.way i{display:grid;place-items:center;width:clamp(48px,7vh,60px);height:clamp(48px,7vh,60px);border-radius:18px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-size:28px;margin-bottom:clamp(12px,2.4vh,20px);transition:transform .5s var(--ease)}
+.way:hover i{transform:rotate(-8deg) scale(1.08)}
+.way p{margin-top:8px}
+.engage{margin-top:clamp(32px,7vh,72px);padding:clamp(22px,4vh,40px) clamp(24px,4vw,44px);border-radius:28px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:24px;position:relative;overflow:hidden}
+.engage::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(90deg,var(--blue) 25%,var(--sun) 25% 50%,var(--red) 50% 75%,var(--green) 75%)}
+.engage i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--sun);color:#0F315F;font-size:30px;flex:none}
+.engage p{font:800 clamp(20px,3vh,28px)/1.25 "Red Hat Display";max-width:44ch}
+@media(max-width:900px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ways{grid-template-columns:1fr}.engage{flex-direction:column;align-items:flex-start}}
+</style>
+<section id="methode" class="pg">
+ <div class="wrap">
+  <h2 class="rv">Notre façon de travailler</h2>
+  <div class="ways">
+   <div class="way rv" style="--c:var(--blue)"><i><svg class="ic" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a2 2 0 0 1-2.8-2.8l2.8-2.8a5 5 0 0 1 6 .8L21 7M3 7l2.4-2.4a5 5 0 0 1 6-.8M3 13l5.5 5.5a1 1 0 1 0 3-3"/></svg></i><h3>Participative</h3><p>Nous impliquons les parties prenantes et travaillons en partenariat.</p></div>
+   <div class="way rv" style="--c:var(--green);--d:1"><i><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i><h3>Intégrée</h3><p>Nous combinons des compétences de plusieurs disciplines.</p></div>
+   <div class="way rv" style="--c:#c99a00;--d:2"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><h3>Axée sur les résultats</h3><p>Méthodes rigoureuses, données fiables, contrôle qualité.</p></div>
+   <div class="way rv" style="--c:var(--red);--d:3"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></svg></i><h3>Adaptative</h3><p>Nous ajustons nos dispositifs aux contextes difficiles et enclavés.</p></div>
+  </div>
+  <div class="engage rv"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><p>Une coordination rigoureuse et un dispositif d'assurance qualité pour respecter nos engagements.</p></div>
+ </div>
+</section>
+
+<style>
+#references{background:var(--navy);color:#cfdbea}
+#references h2{color:#fff}
+#references .lead{color:#cfdbea}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(36px,8vh,80px);padding-top:56px}
+.tl::before,.tl .fill{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:rgb(255 255 255/.15)}
+.tl .fill{background:linear-gradient(90deg,var(--blue),var(--green),var(--sun),var(--red));transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease)}
+.tl.in .fill{transform:none}
+.ev{position:relative}
+.ev::before{content:"";position:absolute;left:0;top:-50px;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px var(--navy),0 0 0 8px color-mix(in srgb,var(--c) 50%,transparent);transform:scale(0);transition:transform .6s var(--ease);transition-delay:calc(.3s + var(--i) * .22s)}
+.tl.in .ev::before{transform:none}
+.ev .yr{font:900 clamp(19px,2.8vh,24px) "Red Hat Display";color:#fff}
+.ev h3{color:#fff;font-size:clamp(15px,2.2vh,17px);font-weight:700;margin-top:10px;line-height:1.3}
+.ev p{margin-top:10px;font-size:15px;color:#9fb3cc}
+.ev{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s var(--ease);transition-delay:calc(.4s + var(--i) * .22s)}.tl.in .ev{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ev{opacity:1;transform:none}.ev::before{transform:none}.tl .fill{transform:none}}
+@media(max-width:980px){.tl{grid-template-columns:1fr;padding:0 0 0 44px;gap:32px}.tl::before,.tl .fill{left:10px;right:auto;top:0;bottom:0;width:3px;height:auto}.tl .fill{transform:scaleY(0);transform-origin:top;background:linear-gradient(var(--blue),var(--green),var(--sun),var(--red))}.ev::before{left:-44px;top:2px}}
+</style>
+<section id="references" class="pg">
+ <div class="wrap">
+  <h2 class="rv">Quelques références</h2>
+  <p class="lead rv" style="--d:1">Forêts, énergie, agriculture, gouvernance des terres : des missions pour des clients nationaux et internationaux.</p>
+  <div class="tl" id="tl"><span class="fill" aria-hidden="true"></span></div>
+ </div>
+</section>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:clamp(28px,6vh,64px);background:var(--line);border-radius:28px;overflow:hidden}
+.th{background:var(--bg);padding:clamp(22px,5vh,48px) clamp(22px,3.5vw,44px);display:flex;gap:22px;transition:background .4s}
+.th:hover{background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.th i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--c);color:#fff;font-size:28px;flex:none;transition:transform .5s var(--ease)}
+.th:hover i{transform:scale(1.1) rotate(-6deg)}
+.th p{margin-top:8px}
+@media(max-width:760px){.themes{grid-template-columns:1fr}}
+</style>
+<section id="terrain" class="pg">
+ <div class="wrap">
+  <h2 class="rv">Nos thèmes d'intervention au quotidien</h2>
+  <div class="themes rv" style="--d:1">
+   <div class="th" style="--c:var(--green)"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22v-6M12 16H6a4 4 0 0 1-1-7.9A5 5 0 0 1 12 3a5 5 0 0 1 7 5.1A4 4 0 0 1 18 16z"/></svg></i><div><h3>Reboisement et restauration</h3><p>Inventaires forestiers, SIG et télédétection, plans d'usage des terres, projets REDD+.</p></div></div>
+   <div class="th" style="--c:#c99a00"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22V11M12 11C12 7 9 4 4 4c0 4 3 7 8 7zM12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></i><div><h3>Agriculture responsable</h3><p>Études de filières, études socio-économiques, appui aux activités génératrices de revenus.</p></div></div>
+   <div class="th" style="--c:var(--blue)"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 3v5h-5M20 12a8 8 0 0 1-13.7 5.7L4 16M4 21v-5h5"/></svg></i><div><h3>Gestion des déchets</h3><p>Études d'économie circulaire, d'assainissement et de prévention des pollutions.</p></div></div>
+   <div class="th" style="--c:var(--red)"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></i><div><h3>Femmes, coopératives et entreprises</h3><p>Structuration et formation des coopératives, coaching, conformité environnementale et sociale.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#agrements{background:var(--soft)}
+.cr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px}
+.cr-head p{max-width:48ch;color:var(--muted)}
+.creds{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);margin-top:clamp(22px,5vh,52px)}
+.cred{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 20px 46px rgb(15 49 95/.10);transition:transform .6s var(--ease),box-shadow .6s}
+.cred:hover{transform:translateY(-8px);box-shadow:0 32px 64px rgb(15 49 95/.18)}
+.cred{--ph:clamp(110px,22vh,240px)}
+.cr-pic{position:relative;height:var(--ph);overflow:hidden;background:var(--c)}
+.cr-pic>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cred:hover .cr-pic>img{transform:scale(1.07)}
+.cr-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--c) 85%,#0F315F))}
+.when{position:absolute;right:16px;top:16px;z-index:1;padding:6px 14px;border-radius:999px;background:#fff;color:#0F315F;font:800 14px "Red Hat Display";box-shadow:0 6px 16px rgb(0 0 0/.15)}
+.seal{position:absolute;left:22px;top:var(--ph);z-index:2;display:grid;place-items:center;width:clamp(78px,12vh,100px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--card),0 0 0 8px var(--c),0 14px 30px rgb(15 49 95/.25);transform:translateY(-55%)}
+.seal img{width:72%;height:72%;object-fit:contain;border-radius:8px}
+.seal b{position:absolute;right:-6px;bottom:2px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:16px;box-shadow:0 0 0 3px var(--card)}
+@media (prefers-reduced-motion:no-preference){.cred .seal{opacity:0}.cred.in .seal{animation:stamp .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.35s + var(--d,0) * .15s)}}
+@keyframes stamp{0%{opacity:0;transform:translateY(-55%) scale(1.8) rotate(-24deg)}60%{opacity:1}100%{opacity:1;transform:translateY(-55%) scale(1) rotate(0)}}
+.cr-body{display:flex;flex-direction:column;flex:1;padding:clamp(42px,7vh,62px) clamp(20px,2vw,28px) clamp(18px,3vh,26px)}
+.cr-body .who{font:700 14px/1.3 "Red Hat Display";color:var(--c2,var(--c));margin-top:6px}
+.cr-body p.txt{margin-top:clamp(8px,1.6vh,12px);font-size:clamp(15px,2vh,16px);line-height:1.45}
+.cr-body .ref{margin-top:auto;padding-top:clamp(10px,2vh,16px);font-size:13px;color:var(--muted)}
+@media(max-width:900px){.creds{grid-template-columns:1fr;max-width:560px}}
+</style>
+<section id="agrements" class="pg">
+ <div class="wrap">
+  <div class="cr-head"><h2 class="rv">Des compétences reconnues</h2><p class="rv" style="--d:1">Un bureau d'études agréé par l'État en évaluation environnementale et sociale, dont le travail est attesté sur le terrain.</p></div>
+  <div class="creds">
+   <article class="cred rv" style="--c:#2E9B4F">
+    <div class="cr-pic"><img src="img/domaine2.webp" alt="" loading="lazy"><span class="when">2 juillet 2020</span></div><span class="seal"><img src="img/p-ace.webp" alt="Logo de l'Agence Congolaise de l'Environnement"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></b></span>
+    <div class="cr-body"><h3>Avis technique favorable</h3><span class="who">Agence Congolaise de l'Environnement (ACE)</span><p class="txt">Après instruction de notre dossier, avis favorable à l'agrément de Congo Group comme bureau d'études spécialisé en évaluation environnementale et sociale.</p><span class="ref">Selon l'arrêté ministériel du 22 mars 2016</span></div>
+   </article>
+   <article class="cred rv" style="--c:#2E95D3;--d:1">
+    <div class="cr-pic"><img src="img/domaine5.webp" alt="" loading="lazy"><span class="when">19 août 2020</span></div><span class="seal"><img src="img/p-gouvernement-rdc.webp" alt="Sceau du Gouvernement de la République Démocratique du Congo"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></b></span>
+    <div class="cr-body"><h3>Agrément ministériel</h3><span class="who">Ministère de l'Environnement et Développement Durable</span><p class="txt">Agrément officiel de Congo Group comme bureau d'études spécialisé en évaluation environnementale et sociale des projets.</p><span class="ref">Arrêté ministériel n°021/CAB/MIN/EDD/CNB/MMK/04/2020</span></div>
+   </article>
+   <article class="cred rv" style="--c:#C2213A;--d:2">
+    <div class="cr-pic"><img src="img/domaine1.webp" alt="" loading="lazy"><span class="when">5 avril 2021</span></div><span class="seal"><img src="img/p-yangambi-mark.webp" alt="Emblème de Yangambi"><b><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></b></span>
+    <div class="cr-body"><h3>Attestation de bonne exécution</h3><span class="who" style="--c2:#C2213A">R&amp;SD, projet FORETS (CIFOR, financement Union européenne)</span><p class="txt">EIES d'une centrale à cogénération de 1 MWélec à biomasse à Yangambi (Tshopo), menée en consortium avec EurECO et réalisée à l'entière satisfaction du client.</p><span class="ref">Étude réalisée de juillet à octobre 2020</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+#partenaires{overflow:hidden}
+.mq{margin-top:clamp(28px,6vh,64px);display:grid;gap:clamp(12px,2.4vh,22px);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-row{display:flex;width:max-content;gap:18px;animation:slide 48s linear infinite}
+.mq-row.rev{animation-direction:reverse;animation-duration:56s}
+.mq:hover .mq-row{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 9px))}}
+.lg{display:flex;align-items:center;justify-content:center;width:clamp(180px,16vw,230px);height:clamp(110px,17vh,150px);padding:18px 24px;border-radius:20px;background:#fff;border:1px solid #e3ebf3;flex:none}
+.lg img{width:100%;height:100%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
+.lg:hover img{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.mq-row{flex-wrap:wrap;width:auto;justify-content:center}.mq-row [aria-hidden]{display:none}.mq{mask-image:none;-webkit-mask-image:none}}
+</style>
+<section id="partenaires" class="pg">
+ <div class="wrap"><h2 class="rv">Ils nous ont fait confiance</h2><p class="lead rv" style="--d:1">Institutions nationales, agences de coopération, organisations internationales et fondations.</p></div>
+ <div class="mq rv" id="mq"></div>
+</section>
+
+<style>
+#contact{background:var(--navy);color:#cfdbea}
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+#contact h2{color:#fff;font-size:clamp(36px,min(5vw,8vh),66px)}
+#contact .lead{color:#cfdbea}
+.ct-logo{display:grid;place-items:center;width:clamp(64px,10vh,88px);aspect-ratio:1;border-radius:22px;background:#fff;margin-bottom:clamp(14px,3vh,26px)}.ct-logo img{width:62%;height:auto}
+.lines{display:grid;gap:10px;margin-top:clamp(18px,3.6vh,32px)}
+.line{display:flex;align-items:center;gap:14px;padding:clamp(10px,1.6vh,14px) 16px;border-radius:16px;background:rgb(255 255 255/.06);color:#fff;text-decoration:none;font-weight:600;transition:background .3s}
+.line:hover{background:rgb(255 255 255/.12)}
+.line>i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--c);color:#fff;font-size:20px;flex:none}
+.line small{display:block;color:#9fb3cc;font-weight:400;font-size:14px}
+.copy{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.3);background:none;color:#fff;font:700 14px "Red Hat Display";cursor:pointer}
+.copy:hover{background:#fff;color:#0F315F}
+.offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:rgb(255 255 255/.12);border-radius:24px;overflow:hidden}
+.off{background:var(--navy);padding:clamp(18px,3.6vh,34px) clamp(18px,2.4vw,32px);transition:background .4s}
+.off:hover{background:#13396d}
+.off i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-size:20px;margin-bottom:clamp(10px,2vh,16px)}
+.off h3{color:#fff;font-size:clamp(20px,3vh,24px)}.off .role{display:block;color:var(--c2,var(--c));font-weight:700;margin-top:4px}
+.off p{margin-top:8px}
+footer{position:absolute;inset:auto 0 0;color:#9fb3cc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:14px}
+footer a{color:#fff;text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+@media (min-width:1024px) and (min-height:620px){#contact{padding-bottom:calc(clamp(24px,5vh,56px) + 56px)}}
+@media(max-width:900px){.ct{grid-template-columns:1fr}#contact{padding-bottom:120px}}
+@media(max-width:520px){.offices{grid-template-columns:1fr}.copy{display:none}}
+#toTop{position:fixed;right:20px;bottom:20px;z-index:40;width:50px;height:50px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgb(15 49 95/.3);opacity:0;transform:translateY(20px) scale(.8);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+@media (min-width:1024px) and (min-height:620px){#toTop{display:none}}
+</style>
+<section id="contact" class="pg">
+ <div class="wrap ct">
+  <div>
+   <div class="ct-logo rv"><img src="img/logo.webp" alt="Logo Congo Group" width="180" height="220" loading="lazy"></div>
+   <h2 class="rv">Travaillons ensemble</h2>
+   <p class="lead rv" style="--d:1">Pour vos études, vos projets et les besoins divers de votre entreprise.</p>
+   <div class="lines">
+    <a class="line rv" style="--c:var(--green);--d:1" href="tel:+243972453392"><i><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><span>+243 972 453 392<small>+243 821 001 400 et +243 997 671 549</small></span></a>
+    <div class="line rv" style="--c:var(--blue);--d:2"><i><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i><a href="mailto:infocongogroup@gmail.com" style="text-decoration:none">infocongogroup@gmail.com<small>Écrivez-nous pour toute demande</small></a><button class="copy" id="copy" type="button">Copier</button></div>
+    <div class="line rv" style="--c:var(--red);--d:3"><i><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span>Emmanuel Kasogo Yakusu<small>Représentant</small></span></div>
+   </div>
+  </div>
+  <div class="offices rv" style="--d:1">
+   <div class="off" style="--c:var(--blue)"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>Kisangani</h3><span class="role">Siège social</span><p>10, 5ème avenue SAIO, Makiso</p></div>
+   <div class="off" style="--c:#c99a00;--c2:var(--sun)"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>Kinshasa</h3><span class="role">Bureau</span><p>226, avenue Kikwit, commune de Lingwala</p></div>
+   <div class="off" style="--c:var(--red);--c2:#f07085"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>Kolwezi</h3><span class="role">Bureau</span><p>2630, avenue Kabongo, Dilala</p></div>
+   <div class="off" style="--c:var(--green);--c2:#5cc47b"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>Bruxelles</h3><span class="role">Bureau</span><p>Rue de Parme 26, 1060</p></div>
+  </div>
+ </div>
+ <footer>
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap"><p>© <span id="yr">2026</span> Congo Group SARL. Conseil, ingénierie et services pour un développement durable en RDC.</p><a href="#accueil">Retour en haut</a></div>
+ </footer>
+</section>
+<button id="toTop" aria-label="Retour en haut"><svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script>
+{
+const svg=(p)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I={
+ chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ teach:'<rect x="2" y="3" width="20" height="13" rx="2"/><path d="m8 21 4-5 4 5M7 8h6M7 11h10"/>',
+ truck:'<path d="M1 4h13v12H1zM14 8h4l4 4v4h-8"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/>',
+ people:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ sprout:'<path d="M12 22V11M12 11C12 7 9 4 4 4c0 4 3 7 8 7zM12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>'
+};
+const D=[
+ {c:'#2E95D3',i:'chart',s:'Conseil et études',t:"Conseil, études et ingénierie du développement durable",l:["Études socio-économiques, enquêtes de terrain et études de référence","Études des filières agricoles, minières et forestières","Aménagement du territoire et plans d'utilisation des terres","Inventaires forestiers, fauniques et multi-ressources","Télédétection, SIG et cartographie","Changements climatiques, économie circulaire et valorisation des déchets"],b:"études techniques, socio-économiques et territoriales, ingénierie de projets et gestion durable des ressources naturelles.",a:"Une experte consultant une carte sur le terrain"},
+ {c:'#2E9B4F',i:'shield',s:'Environnement et social',t:"Ingénierie environnementale et sociale, conformité",l:["Études d'impact environnemental et social (EIES) et PGES","Audits de conformité et due diligence environnementale et sociale","Plans d'action de réinstallation et restauration des moyens de subsistance","Engagement des parties prenantes et mécanismes de gestion des plaintes","Prévention des exploitations, abus et harcèlements sexuels et des VBG","Systèmes de management environnemental (ISO 14001) et RSE (ISO 26000)"],b:"évaluer les risques et impacts environnementaux et sociaux, et mettre les projets en conformité avec les exigences nationales et les standards internationaux.",a:"Des techniciens en équipement de protection sur un site industriel"},
+ {c:'#F2C318',i:'teach',s:'Formation',t:"Formation et renforcement des capacités",l:["Analyse des besoins en formation et plans de compétences","Ingénierie de formation, modules et supports pédagogiques","Formation des formateurs, ateliers et séminaires","Formation aux outils de données : KoboToolbox, SIG, télédétection","Structuration des PME, organisations communautaires et coopératives minières","Coaching et accompagnement au changement"],b:"développer les compétences des administrations, entreprises, organisations de développement et acteurs communautaires.",a:"Un formateur s'adressant à un groupe de techniciens sur site",dark:1},
+ {c:'#C2213A',i:'truck',s:'Logistique',t:"Logistique, transport et approvisionnement",l:["Transport de personnes, de marchandises et d'équipements","Logistique des missions de terrain, y compris en zones enclavées","Logistique des ateliers, formations et conférences","Fourniture de matériels, d'équipements et d'EPI","Gestion des achats et des fournisseurs","Gestion des stocks et traçabilité des marchandises"],b:"logistique opérationnelle, transport, achats, approvisionnement et fourniture de biens et d'équipements.",a:"Un magasinier en gilet de sécurité dans un entrepôt de cartons"},
+ {c:'#0F315F',i:'people',s:'Ressources humaines',t:"Ressources humaines et mise à disposition d'experts",l:["Conseil RH et gestion prévisionnelle des emplois et des compétences","Recrutement, présélection et évaluation des compétences","Mise à disposition de personnel qualifié","Mobilisation d'experts, de consultants et de techniciens","Équipes de terrain : enquêteurs, superviseurs, agents communautaires","Administration et suivi contractuel du personnel mobilisé"],b:"identifier, sélectionner, mobiliser et gérer des ressources humaines qualifiées pour les entreprises, les institutions et les projets.",a:"Des professionnels échangeant lors d'une rencontre"}
+];
+
+/* ---------- Slider d'accueil ---------- */
+const hero=document.getElementById('accueil'),slidesEl=document.getElementById('slides'),tabsEl=document.getElementById('tabs');
+const S=[{c:'#2E9B4F',img:'img/hero.webp',alt:"Une équipe de femmes professionnelles souriantes travaillant ensemble autour d'un ordinateur portable",pos:'50% 28%',k:svg(I.sprout),kt:"Bureau d'études congolais, créé en 2016",tab:'Congo Group',home:1}]
+ .concat(D.map((d,k)=>({c:k===4?'#2E95D3':d.c,kc:d.dark?'#0F315F':'#fff',img:`img/domaine${k+1}.webp`,alt:d.a,pos:'50% 40%',k:String(k+1),kt:'Domaine '+(k+1),tab:d.s,d:k})));
+slidesEl.innerHTML=S.map((s,i)=>{
+ const body=s.home
+  ?`<span class="kick" style="--i:0;--c:${s.c}"><i>${s.k}</i>${s.kt}</span><h1 style="--i:1">Conseil, ingénierie et services pour un développement durable en RDC</h1><p style="--i:2">Nous accompagnons les institutions, les projets et les entreprises vers un développement durable, avec des solutions intégrées au service de leur performance.</p><div class="cta" style="--i:3"><a class="btn" href="#expertises">Découvrir nos expertises</a><a class="btn ln" href="#contact">Nous contacter</a></div>`
+  :`<span class="kick" style="--i:0;--c:${s.c};--kc:${s.kc}"><i>${s.k}</i>${s.kt}</span><h2 style="--i:1">${esc(D[s.d].t)}</h2><p style="--i:2"><b>En bref :</b> ${esc(D[s.d].b)}</p><div class="cta" style="--i:3"><button class="btn" data-go="${s.d}">Voir ce que nous faisons</button><a class="btn ln" href="#contact">Nous contacter</a></div>`;
+ return `<div class="slide${i?'':' on'}" role="group" aria-roledescription="diapositive" aria-label="${i+1} sur ${S.length}" ${i?'aria-hidden="true"':''}><div class="ph"><img src="${s.img}" alt="${esc(s.alt)}" style="object-position:${s.pos}" ${i?'loading="lazy"':'fetchpriority="high"'}></div><div class="wrap tx"><div>${body}</div></div>${s.home?`<div class="badge"><i>${svg(I.award)}</i><div><b>Agréé par le Ministère de l'Environnement</b><small>Avis technique favorable de l'ACE</small></div></div>`:''}</div>`}).join('');
+tabsEl.innerHTML=S.map((s,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" aria-label="${esc(s.tab)}" style="--c:${s.c}"><small>${i?'Domaine '+i:'Accueil'}</small>${esc(s.tab)}<span class="bar"><i></i></span></button>`).join('');
+const slides=[...slidesEl.children],tabs=[...tabsEl.children],bands=[...hero.querySelectorAll('.wipe i')];
+let hi=0,busy=false,userPaused=false;
+const DUR=7000;hero.style.setProperty('--dur',DUR+'ms');
+if(reduce){hero.classList.add('still');userPaused=true}
+function setPaused(){hero.classList.toggle('paused',userPaused||hero.dataset.off==='1'||hero.dataset.hover==='1');
+ document.getElementById('hPauseIc').setAttribute('d',userPaused?'M7 4l13 8-13 8z':'M9 5v14M15 5v14');
+ document.getElementById('hPause').setAttribute('aria-label',userPaused?'Reprendre le défilement':'Mettre en pause le défilement')}
+function swap(n){slides[hi].classList.remove('on');slides[hi].setAttribute('aria-hidden','true');tabs[hi].classList.remove('on');tabs[hi].setAttribute('aria-selected','false');
+ hi=n;slides[hi].classList.add('on');slides[hi].removeAttribute('aria-hidden');void tabs[hi].offsetWidth;tabs[hi].classList.add('on');tabs[hi].setAttribute('aria-selected','true')}
+function go(n){n=(n+S.length)%S.length;if(n===hi||busy)return;
+ if(reduce||!bands[0].animate){swap(n);return}
+ busy=true;const T=460,G=70;
+ bands.forEach((b,i)=>b.animate([{transform:'scaleY(0)',transformOrigin:'50% 100%'},{transform:'scaleY(1)',transformOrigin:'50% 100%'}],{duration:T,delay:i*G,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}));
+ setTimeout(()=>{swap(n);bands.forEach((b,i)=>b.animate([{transform:'scaleY(1)',transformOrigin:'50% 0%'},{transform:'scaleY(0)',transformOrigin:'50% 0%'}],{duration:T,delay:i*G,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}));setTimeout(()=>busy=false,T+G*3)},T+G*3+30)}
+tabsEl.addEventListener('animationend',e=>{if(e.animationName==='fillbar')go(hi+1)});
+tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+document.getElementById('hPrev').addEventListener('click',()=>go(hi-1));
+document.getElementById('hNext').addEventListener('click',()=>go(hi+1));
+document.getElementById('hPause').addEventListener('click',()=>{userPaused=!userPaused;hero.classList.toggle('still',false);setPaused()});
+hero.querySelector('.hc').addEventListener('mouseenter',()=>{hero.dataset.hover='1';setPaused()});
+hero.querySelector('.hc').addEventListener('mouseleave',()=>{hero.dataset.hover='';setPaused()});
+let sx=null;hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
+hero.addEventListener('pointerup',e=>{if(sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>50)go(hi+(dx<0?1:-1));sx=null}});
+addEventListener('keydown',e=>{if(hero.dataset.off==='1'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(hi+1);if(e.key==='ArrowLeft')go(hi-1)});
+const heroObs=new IntersectionObserver(es=>es.forEach(e=>{hero.dataset.off=e.intersectionRatio<.5?'1':'';setPaused()}),{threshold:[0,.5,1]});heroObs.observe(hero);
+document.addEventListener('visibilitychange',()=>{hero.dataset.off=document.hidden?'1':'';setPaused()});
+setPaused();
+
+/* ---------- Explorateur des domaines ---------- */
+const hub=document.getElementById('hub'),spokes=document.getElementById('spokes');
+const pos=D.map((d,k)=>{const a=(-90+k*72)*Math.PI/180;return{x:50+40*Math.cos(a),y:50+40*Math.sin(a)}});
+spokes.innerHTML=D.map((d,k)=>{const a=(-90+k*72)*Math.PI/180;return `<line x1="${50+17*Math.cos(a)}" y1="${50+17*Math.sin(a)}" x2="${50+30*Math.cos(a)}" y2="${50+30*Math.sin(a)}" style="--c:${d.c}"/>`}).join('');
+hub.insertAdjacentHTML('beforeend',D.map((d,k)=>`<button class="node" role="tab" id="t${k}" aria-controls="panel" aria-selected="false" style="left:${pos[k].x}%;top:${pos[k].y}%;--c:${d.c}"><span class="dot">${svg(I[d.i])}<svg class="prog" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36"/></svg></span><span>${d.s}<small>Domaine ${k+1}</small></span></button>`).join(''));
+const nodes=[...hub.querySelectorAll('.node')],lines=[...spokes.querySelectorAll('line')];
+const panel=document.getElementById('panel'),pImg=document.getElementById('p-img'),pTag=document.getElementById('p-tag'),pBody=panel.querySelector('.p-body');
+let cur=-1,auto=!reduce,timer=null;
+function run(k){nodes.forEach(n=>n.classList.remove('run'));void nodes[k].offsetWidth;nodes[k].classList.add('run');clearTimeout(timer);timer=setTimeout(()=>auto&&show((k+1)%5),7000)}
+function show(k,user){
+ if(user){auto=false;clearTimeout(timer);nodes.forEach(n=>n.classList.remove('run'))}
+ if(k===cur)return;cur=k;const d=D[k];
+ nodes.forEach((n,j)=>{n.setAttribute('aria-selected',j===k);n.tabIndex=j===k?0:-1});
+ lines.forEach((l,j)=>l.classList.toggle('on',j===k));
+ const fill=()=>{panel.style.setProperty('--c',d.c);pImg.src=`img/domaine${k+1}.webp`;pImg.alt=d.a;pTag.textContent='Domaine '+(k+1);pTag.classList.toggle('dark',!!d.dark);
+  document.getElementById('p-title').textContent=d.t;
+  document.getElementById('p-list').innerHTML=d.l.map(x=>`<li>${svg(I.check)}<span>${esc(x)}</span></li>`).join('');
+  document.getElementById('p-bref').innerHTML='<b>En bref : </b>'+esc(d.b);panel.setAttribute('aria-labelledby','t'+k)};
+ if(reduce||!panel.animate){fill()}else{
+  pBody.animate([{opacity:1},{opacity:0,transform:'translateY(8px)'}],{duration:180,fill:'forwards'}).onfinish=()=>{fill();
+   pBody.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+   pImg.animate([{clipPath:'inset(0 100% 0 0)',transform:'scale(1.1)'},{clipPath:'inset(0 0 0 0)',transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.7,0,.2,1)'})}}
+ if(auto)run(k);
+}
+nodes.forEach((n,k)=>{n.addEventListener('click',()=>show(k,true));n.addEventListener('keydown',e=>{const m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(m){e.preventDefault();e.stopPropagation();const j=(k+m+5)%5;show(j,true);nodes[j].focus()}})});
+D.forEach((d,k)=>{const im=new Image();im.src=`img/domaine${k+1}.webp`});
+{const a=auto;auto=false;show(0);auto=a}
+const hubObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){clearTimeout(timer);nodes.forEach(n=>n.classList.remove('run'));return}if(auto)run(cur)}),{threshold:.35});
+hubObs.observe(hub);
+slidesEl.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;show(+b.dataset.go,true);document.getElementById('expertises').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* ---------- Références ---------- */
+const R=[
+ {y:'2020',t:"EIES d'une centrale à biomasse à Yangambi (Tshopo)",c:"CIFOR et R&SD, financement Union européenne",k:'#2E95D3'},
+ {y:'2020',t:"Évaluation de l'EIES du projet gaz méthane du lac Kivu",c:"Agence Congolaise de l'Environnement",k:'#2E95D3'},
+ {y:'2021',t:"EIES d'une unité de transformation du bois à Yanonge",c:"CIFOR et R&SD, financement Union européenne",k:'#2E9B4F'},
+ {y:'2022–2023',t:"Étude socio-économique de 50 groupements de la Mongala",c:"Enabel, agence belge de développement",k:'#F2C318'},
+ {y:'2022–2023',t:"Appui aux activités génératrices de revenus, projet PROSTADAR",c:"ONG KMDA / AZF",k:'#F2C318'},
+ {y:'2023–2025',t:"Mise en œuvre du PIREDD Orientale en Ituri, en consortium",c:"PNUD",k:'#C2213A'}
+];
+document.getElementById('tl').insertAdjacentHTML('beforeend',R.map((r,i)=>`<div class="ev" style="--c:${r.k};--i:${i}"><div class="yr">${r.y}</div><h3>${esc(r.t)}</h3><p>${esc(r.c)}</p></div>`).join(''));
+
+/* ---------- Partenaires ---------- */
+const P=[['gouvernement-rdc','Gouvernement de la République Démocratique du Congo'],['pnud','PNUD'],['fonaredd','FONAREDD'],['cafi','CAFI'],['enabel','Enabel'],['cifor','CIFOR'],['ue','Union européenne'],['antwerp-zoo','Antwerp Zoo Foundation'],['kmda','KMDA'],['juristrale','Juristrale'],['ace',"Agence Congolaise de l'Environnement"],['fondation-musasa','Fondation Angèle Musasa']];
+const row=(arr,rev)=>`<div class="mq-row${rev?' rev':''}">${arr.map(([f,n])=>`<div class="lg"><img src="img/p-${f}.webp" alt="${esc(n)}" loading="lazy"></div>`).join('')}${arr.map(([f])=>`<div class="lg" aria-hidden="true"><img src="img/p-${f}.webp" alt="" loading="lazy"></div>`).join('')}</div>`;
+document.getElementById('mq').innerHTML=row(P.slice(0,6))+row(P.slice(6),1);
+
+/* ---------- Apparitions et compteurs ---------- */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.tl').forEach(el=>rvObs.observe(el));
+const cntObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cntObs.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';if(reduce)return;const from=n>1000?n-20:0,t0=performance.now(),dur=1400;
+ const step=t=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(from+(n-from)*(1-Math.pow(1-p,3)));el.textContent=v+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>cntObs.observe(el));
+
+/* ---------- Navigation ---------- */
+const secs=[...document.querySelectorAll('body>section')];
+const names={accueil:'Accueil','a-propos':'À propos',expertises:'Expertises',methode:'Méthode',references:'Références',terrain:"Thèmes d'intervention",agrements:'Agréments',partenaires:'Partenaires',contact:'Contact'};
+const dc=['#2E95D3','#F2C318','#C2213A','#2E9B4F'];
+const dotsEl=document.getElementById('dots');
+dotsEl.innerHTML=secs.map((s,i)=>`<a href="#${s.id}" style="--c:${dc[i%4]}"><span>${names[s.id]||s.id}</span></a>`).join('');
+const dots=[...dotsEl.children];
+const darkSecs=new Set(['accueil','references','contact']);
+const head=document.getElementById('top'),prog=document.getElementById('prog'),toTop=document.getElementById('toTop');
+const links=[...document.querySelectorAll('#nav a')];
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ let on=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)on=i});
+ const id=secs[on].id;
+ head.classList.toggle('solid',y>30&&id!=='accueil'||y>innerHeight*.6);head.classList.toggle('dark',id==='accueil');
+ dotsEl.classList.toggle('dark',darkSecs.has(id));
+ dots.forEach((d,i)=>{d.classList.toggle('on',i===on);d.toggleAttribute('aria-current',i===on)});
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+ prog.style.transform=`scaleX(${h>0?y/h:0})`;toTop.classList.toggle('show',y>innerHeight)};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+const burger=document.getElementById('burger');
+const menu=o=>{document.body.classList.toggle('menu',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};
+burger.addEventListener('click',()=>menu(!document.body.classList.contains('menu')));
+links.forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('infocongogroup@gmail.com');cp.textContent='Copié'}catch(e){cp.textContent="Sélectionnez l'adresse"}setTimeout(()=>cp.textContent='Copier',2200)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
